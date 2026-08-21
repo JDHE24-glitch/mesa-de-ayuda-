@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mesa de Ayuda - Mis Tickets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 0;
+        }
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 20px;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow-x: auto;
+            display: block;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+        }
+        th {
+            background: #34495e;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .prioridad-alta {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .prioridad-media {
+            color: #f39c12;
+        }
+        .prioridad-baja {
+            color: #27ae60;
+        }
+        .prioridad-critica {
+            color: #8e44ad;
+            font-weight: bold;
+        }
+        .estado-abierto {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .estado-proceso {
+            background: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .estado-resuelto {
+            background: #27ae60;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .estado-cerrado {
+            background: #95a5a6;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .btn-ver {
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        .btn-ver:hover {
+            background: #2980b9;
+        }
+        .filtros {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filtros select, .filtros input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .ubicacion {
+            background: #ecf0f1;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .tiempo {
+            font-family: monospace;
+            font-size: 13px;
+        }
+        .area-responsable {
+            font-weight: 500;
+        }
+        @media (max-width: 1200px) {
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">🎫 Mesa de Ayuda</div>
+            <div class="nav">
+                <a href="#">Inicio</a>
+                <a href="#">Nuevo Ticket</a>
+                <a href="#">Mis Tickets</a>
+                <a href="#">Salir</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>📋 Mis tickets</h2>
+        
+        <div class="filtros">
+            <select>
+                <option>Todos los estados</option>
+                <option>Abierto</option>
+                <option>En proceso</option>
+                <option>Resuelto</option>
+                <option>Cerrado</option>
+            </select>
+            <select>
+                <option>Todas las prioridades</option>
+                <option>Crítica</option>
+                <option>Alta</option>
+                <option>Media</option>
+                <option>Baja</option>
+            </select>
+            <select>
+                <option>Todos los módulos</option>
+                <option>Módulo A</option>
+                <option>Módulo B</option>
+                <option>Módulo C</option>
+                <option>Módulo D</option>
+                <option>Módulo E</option>
+                <option>Módulo F</option>
+                <option>Módulo G</option>
+                <option>Módulo H</option>
+            </select>
+            <select>
+                <option>Todas las áreas</option>
+                <option>TI</option>
+                <option>Mantenimiento</option>
+                <option>Operaciones</option>
+                <option>Administración</option>
+                <option>Sistemas</option>
+                <option>Infraestructura</option>
+            </select>
+            <input type="text" placeholder="Buscar ticket...">
+        </div>
+
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>📌 Ubicación</th>
+                        <th>⏱️ Tiempo creación</th>
+                        <th>🏢 Área responsable</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#1042</td>
+                        <td>Error en reporte de caja de leche</td>
+                        <td class="prioridad-alta">ALTA</td>
+                        <td><span class="estado-abierto">Abierto</span></td>
+                        <td><span class="ubicacion">📌 Módulo B</span></td>
+                        <td class="tiempo">2 horas</td>
+                        <td class="area-responsable">Operaciones</td>
+                        <td>2026-05-15 10:30</td>
+                        <td><a href="#" class="btn-ver">Ver</a></td>
+                    </tr>
+                    <tr>
+                        <td>#1041</td>
+                        <td>Sistema de ventilación caído</td>
+                        <td class="prioridad-media">MEDIA</td>
+                        <td><span class="estado-proceso">En proceso</span></td>
+                        <td><span class="ubicacion">📍 Módulo D</span></td>
+                        <td class="tiempo">1 día</td>
+                        <td class="area-responsable">Mantenimiento</td>
+                        <td>2026-05-14 15:20</td>
+                        <td><a href="#" class="btn-ver">Ver</a></td>
+                    </tr>
+                    <tr>
+                        <td>#1040</td>
+                        <td>Error en estructura</td>
+                        <td class="prioridad-baja">BAJA</td>
+                        <td><span class="estado-resuelto">Resuelto</span></td>
+                        <td><span class="ubicacion">📍 Módulo A</span></td>
+                        <td class="tiempo">3 días</td>
+                        <td class="area-responsable">Infraestructura</td>
+                        <td>2026-05-13 09:15</td>
+                        <td><a href="#" class="btn-ver">Ver</a></td>
+                    </tr>
+                    <tr>
+                        <td>#1039</td>
+                        <td>Reinicio de contraseña Equipo de Administración</td>
+                        <td class="prioridad-critica">CRÍTICA</td>
+                        <td><span class="estado-abierto">Abierto</span></td>
+                        <td><span class="ubicacion">📍 Módulo H</span></td>
+                        <td class="tiempo">5 días</td>
+                        <td class="area-responsable">TI</td>
+                        <td>2026-05-12 08:00</td>
+                        <td><a href="#" class="btn-ver">Ver</a></td>
+                    </tr>
+                    <tr>
+                        <td>#1038</td>
+                        <td>Falla eléctrica en servidores</td>
+                        <td class="prioridad-critica">CRÍTICA</td>
+                        <td><span class="estado-proceso">En proceso</span></td>
+                        <td><span class="ubicacion">📍 Módulo C</span></td>
+                        <td class="tiempo">2 días</td>
+                        <td class="area-responsable">Sistemas</td>
+                        <td>2026-05-11 14:00</td>
+                        <td><a href="#" class="btn-ver">Ver</a></td>
+                    </tr>
+                    <tr>
+                        <td>#1037</td>
+                        <td>Actualización de software</td>
+                        <td class="prioridad-media">MEDIA</td>
+                        <td><span class="estado-resuelto">Resuelto</span></td>
+                        <td><span class="ubicacion">📍 Módulo E</span></td>
+                        <td class="tiempo">4 días</td>
+                        <td class="area-responsable">TI</td>
+                        <td>2026-05-10 11:30</td>
+                        <td><a href="#" class="btn-ver">Ver</a></td>
+                    </tr>
+                    <tr>
+                        <td>#1036</td>
+                        <td>Fuga de agua en área de producción</td>
+                        <td class="prioridad-alta">ALTA</td>
+                        <td><span class="estado-cerrado">Cerrado</span></td>
+                        <td><span class="ubicacion">📍 Módulo F</span></td>
+                        <td class="tiempo">6 días</td>
+                        <td class="area-responsable">Mantenimiento</td>
+                        <td>2026-05-09 09:00</td>
+                        <td><a href="#" class="btn-ver">Ver</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Resumen estadístico -->
+        <div style="margin-top: 20px; display: flex; gap: 15px; justify-content: flex-end;">
+            <div style="background: white; padding: 10px 20px; border-radius: 10px;">
+                <strong>📊 Total tickets:</strong> 7
+            </div>
+            <div style="background: white; padding: 10px 20px; border-radius: 10px;">
+                <strong>⚠️ Críticos:</strong> 2
+            </div>
+            <div style="background: white; padding: 10px 20px; border-radius: 10px;">
+                <strong>🟢 Resueltos:</strong> 2
+            </div>
+        </div>
+    </div>
+</body>
+</html>
